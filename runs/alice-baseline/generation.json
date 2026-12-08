@@ -1,0 +1,12 @@
+{
+  "checkpoint": "checkpoint_step_00000100.pt",
+  "generated_text": "The King looked anxiously at the White Rabbit, who said in a low voice, \u201cYour Majesty must cross-exato the beer sI  st,f re a g it mfsnI m I Alice  s  the c you all she a was, pt  I _t s a fs c a  and to ",
+  "generated_token_count": 80,
+  "prompt": "The King looked anxiously at the White Rabbit, who said in a low voice, \u201cYour Majesty must cross-exa",
+  "sampling": {
+    "max_new_tokens": 80,
+    "seed": 43,
+    "temperature": 0.8,
+    "top_k": 40
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "runs\\alice-baseline\\checkpoint_step_00000100.pt",
+  "checkpoint_sha256": "aff5d5963d6aea2a8381ee212552e5be779b066aeedba032fa4e248930a61829",
+  "generated_text": "Alice wondered what was beyond the garden door., in \nthe, s  pa \n \u201c  c   the    , in      \u201c and\n a  s d  p  t mthe  med p,",
+  "generated_token_count": 64,
+  "prompt": "Alice wondered what was beyond the garden door.",
+  "sampling": {
+    "max_new_tokens": 64,
+    "seed": 57,
+    "temperature": 0.8,
+    "top_k": 20
+  },
+  "step": 100,
+  "validation_loss": 4.231239199638367
+}

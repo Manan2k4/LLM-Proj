@@ -1,0 +1,32 @@
+{
+  "format": "llm-project-clean-corpus",
+  "format_version": 1,
+  "preparation": {
+    "deduplication": "exact normalized paragraphs, case-insensitive",
+    "marker_handling": "Project Gutenberg start/end markers",
+    "normalization": "Unicode NFC; normalize newlines and paragraph whitespace",
+    "split": "ordered paragraph split; final paragraphs reserved for validation",
+    "validation_ratio": 0.1
+  },
+  "source": {
+    "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "raw_filename": "pg11_alice_in_wonderland.txt",
+    "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+    "url": "https://www.gutenberg.org/files/11/11-0.txt"
+  },
+  "train": {
+    "characters": 130973,
+    "filename": "train.txt",
+    "paragraphs": 728,
+    "sha256": "d7c19997e54230b22eb44de3d673628a57b7177715be0ab8145418f39a5aba67"
+  },
+  "unique_paragraphs": 809,
+  "validation": {
+    "characters": 12851,
+    "filename": "validation.txt",
+    "paragraphs": 81,
+    "sha256": "489bbf7b42ac94658bf3d059f81f721a21158ed4cefac8f2e686bc96f69393f9"
+  }
+}

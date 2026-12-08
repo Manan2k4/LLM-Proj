@@ -1,0 +1,57 @@
+{
+  "baseline_validation_loss": 6.300619602203369,
+  "checkpoint": "checkpoint_step_00000100.pt",
+  "completed_steps": 100,
+  "dataset": {
+    "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "raw_filename": "pg11_alice_in_wonderland.txt",
+    "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+    "url": "https://www.gutenberg.org/files/11/11-0.txt"
+  },
+  "dataset_fingerprint": "843b3dc72be8eadabef69fb2388be7a2ea264218066f1c2003dc2467d63cd3ac",
+  "final_validation_loss": 4.294947147369385,
+  "format": "llm-project-experiment",
+  "format_version": 1,
+  "generation_file": "generation.json",
+  "last_session_metrics": {
+    "device": "cuda",
+    "gradient_norm": 1.7041040658950806,
+    "learning_rate": 3.0073810258974985e-05,
+    "precision": "fp32",
+    "step": 100,
+    "tokens_per_second": 14579.085845961632,
+    "tokens_seen": 51200,
+    "train_loss": 4.113452672958374,
+    "validation_loss": 4.209121227264404
+  },
+  "model": {
+    "context_length": 128,
+    "d_model": 128,
+    "dropout": 0.0,
+    "n_heads": 4,
+    "n_layers": 4,
+    "vocab_size": 512
+  },
+  "parameters": 875264,
+  "tokenizer_sha256": "53a505b6f556ff054d279ba3c7b65dbcd26fe517c0d50988f6145720ecb9f6d8",
+  "training": {
+    "batch_size": 2,
+    "checkpoint_interval": 50,
+    "device": "cuda",
+    "eval_batches": 2,
+    "eval_interval": 20,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0003,
+    "max_checkpoints": 2,
+    "max_grad_norm": 1.0,
+    "min_learning_rate_ratio": 0.1,
+    "precision": "fp32",
+    "seed": 42,
+    "sequence_length": 128,
+    "total_steps": 100,
+    "warmup_steps": 5,
+    "weight_decay": 0.1
+  }
+}

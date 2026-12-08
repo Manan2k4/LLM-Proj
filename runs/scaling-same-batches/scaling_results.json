@@ -1,0 +1,101 @@
+{
+  "comparison": {
+    "larger_to_baseline_peak_allocated_memory_ratio": 2.256412633251672,
+    "larger_to_baseline_throughput_ratio": 0.6178375631748938
+  },
+  "dataset": {
+    "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "raw_filename": "pg11_alice_in_wonderland.txt",
+    "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+    "url": "https://www.gutenberg.org/files/11/11-0.txt"
+  },
+  "format": "llm-project-scaling-benchmark",
+  "format_version": 1,
+  "benchmark_config": {
+    "warmup_steps": 2,
+    "measured_steps": 5,
+    "batch_size": 2,
+    "sequence_length": 128,
+    "gradient_accumulation_steps": 1,
+    "device": "cuda",
+    "precision": "fp32",
+    "timing": "CUDA synchronized; median per-update throughput",
+    "memory": "CUDA peak allocated/reserved after warmup; includes model, optimizer, measured updates, and final validation"
+  },
+  "measurements": [
+    {
+      "baseline_validation_loss": 6.300619602203369,
+      "checkpoint": "checkpoint_step_00000007.pt",
+      "final_validation_loss": 5.492568016052246,
+      "incremental_peak_cuda_allocated_bytes": 7554560,
+      "median_tokens_per_second": 14827.60018743953,
+      "model": {
+        "context_length": 128,
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 4,
+        "parameters": 875264
+      },
+      "name": "baseline",
+      "peak_cuda_allocated_bytes": 38663680,
+      "peak_cuda_reserved_bytes": 44040192,
+      "tokens_per_second_by_step": [
+        14604.286585887,
+        13133.862792151822,
+        17515.651193055943,
+        16328.09261098175,
+        14827.60018743953
+      ],
+      "training": {
+        "batch_size": 2,
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1650",
+        "gradient_accumulation_steps": 1,
+        "measured_steps": 5,
+        "precision": "fp32",
+        "sequence_length": 128,
+        "warmup_steps": 2
+      }
+    },
+    {
+      "baseline_validation_loss": 6.125754356384277,
+      "checkpoint": "checkpoint_step_00000007.pt",
+      "final_validation_loss": 5.226160049438477,
+      "incremental_peak_cuda_allocated_bytes": 11309568,
+      "median_tokens_per_second": 9161.048367539237,
+      "model": {
+        "context_length": 128,
+        "d_model": 192,
+        "n_heads": 6,
+        "n_layers": 6,
+        "parameters": 2792448
+      },
+      "name": "larger",
+      "peak_cuda_allocated_bytes": 87241216,
+      "peak_cuda_reserved_bytes": 94371840,
+      "tokens_per_second_by_step": [
+        9374.473601221143,
+        9161.048367539237,
+        5597.084268956119,
+        8416.346122250028,
+        9302.494594920727
+      ],
+      "training": {
+        "batch_size": 2,
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1650",
+        "gradient_accumulation_steps": 1,
+        "measured_steps": 5,
+        "precision": "fp32",
+        "sequence_length": 128,
+        "warmup_steps": 2
+      }
+    }
+  ],
+  "split_sha256": {
+    "train": "d7c19997e54230b22eb44de3d673628a57b7177715be0ab8145418f39a5aba67",
+    "validation": "489bbf7b42ac94658bf3d059f81f721a21158ed4cefac8f2e686bc96f69393f9"
+  }
+}

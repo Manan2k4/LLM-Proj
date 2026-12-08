@@ -1,0 +1,45 @@
+{
+  "format": "llm-project-offline-manifest",
+  "format_version": 1,
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126"
+  },
+  "resources": [
+    {
+      "name": "raw corpus",
+      "path": "raw\\pg11_alice_in_wonderland.txt",
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    {
+      "name": "prepared corpus metadata",
+      "path": "processed\\metadata.json",
+      "sha256": "87e490fc3bc201f546e769ed61311aae04bb5343dde5cac34f74cd7b61ef39aa"
+    },
+    {
+      "name": "training text",
+      "path": "processed\\train.txt",
+      "sha256": "d7c19997e54230b22eb44de3d673628a57b7177715be0ab8145418f39a5aba67"
+    },
+    {
+      "name": "validation text",
+      "path": "processed\\validation.txt",
+      "sha256": "489bbf7b42ac94658bf3d059f81f721a21158ed4cefac8f2e686bc96f69393f9"
+    },
+    {
+      "name": "tokenizer",
+      "path": "..\\artifacts\\alice_tokenizer.json",
+      "sha256": "53a505b6f556ff054d279ba3c7b65dbcd26fe517c0d50988f6145720ecb9f6d8"
+    },
+    {
+      "name": "training token cache",
+      "path": "processed\\token_cache\\train_tokens.pt",
+      "sha256": "8c601db29fd7071c6c233877f20ce3166619e6a35d2458a899c56c64a1405bca"
+    },
+    {
+      "name": "validation token cache",
+      "path": "processed\\token_cache\\validation_tokens.pt",
+      "sha256": "bf62245266c4e5ec9edf162bb973b44136d66354dd5b3fb3c0847add0763825a"
+    }
+  ]
+}
