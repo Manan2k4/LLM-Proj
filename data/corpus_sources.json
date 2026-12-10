@@ -1,0 +1,25 @@
+[
+  {
+    "path": "raw/pg11_alice_in_wonderland.txt",
+    "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+    "url": "https://www.gutenberg.org/files/11/11-0.txt",
+    "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html"
+  },
+  {
+    "path": "raw/pg1342_pride_and_prejudice.txt",
+    "title": "Pride and Prejudice by Jane Austen",
+    "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+    "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "role": "train_validation"
+  },
+  {
+    "path": "raw/pg43_dr_jekyll_and_mr_hyde.txt",
+    "title": "The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+    "url": "https://www.gutenberg.org/cache/epub/43/pg43.txt",
+    "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+    "license_url": "https://www.gutenberg.org/policy/license.html",
+    "role": "holdout"
+  }
+]

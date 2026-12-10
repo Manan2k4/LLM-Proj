@@ -1,0 +1,41 @@
+{
+  "checkpoint": "runs\\alice-pride-seed-123\\checkpoint_step_00001000.pt",
+  "checkpoint_sha256": "3b01f5b2455f064cf5557b915b3f460b2ad4562ab6d36442c045dadbe2ae1057",
+  "generated_text": "Mr. Utterson called upon Dr. Jekyll and found the house strangely quiet. He and as her I Mr. and you the a for they the inst in a the to I as him you of they Mr. I \u201cI in of and it",
+  "generated_token_count": 64,
+  "prompt": "Mr. Utterson called upon Dr. Jekyll and found the house strangely quiet. He",
+  "samples": [
+    {
+      "generated_text": "Mr. Utterson called upon Dr. Jekyll and found the house strangely quiet. He and as her I Mr. and you the a for they the inst in a the to I as him you of they Mr. I \u201cI in of and it",
+      "generated_token_count": 64,
+      "prompt": "Mr. Utterson called upon Dr. Jekyll and found the house strangely quiet. He",
+      "seed": 91
+    },
+    {
+      "generated_text": "When the doctor opened the letter, he, to as to not of recro and that it he, to and of and the the died to be in was in for had her to of the the",
+      "generated_token_count": 64,
+      "prompt": "When the doctor opened the letter, he",
+      "seed": 92
+    },
+    {
+      "generated_text": "On a dark evening in London, the lawyer her that in to her inririying. to to she it it he was to and so his to to the be the the dar and him,\u201d on a ",
+      "generated_token_count": 64,
+      "prompt": "On a dark evening in London, the lawyer",
+      "seed": 93
+    },
+    {
+      "generated_text": "A mysterious visitor arrived at the door, and to she a s the she he, to the you of part of fow said the all have all she regreat inda to to and the on ",
+      "generated_token_count": 64,
+      "prompt": "A mysterious visitor arrived at the door, and",
+      "seed": 94
+    }
+  ],
+  "sampling": {
+    "max_new_tokens": 64,
+    "seed": 91,
+    "temperature": 0.8,
+    "top_k": 40
+  },
+  "step": 1000,
+  "validation_loss": 3.3975169956684113
+}

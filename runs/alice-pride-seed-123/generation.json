@@ -1,0 +1,12 @@
+{
+  "checkpoint": "checkpoint_step_00001000.pt",
+  "generated_text": "The King looked anxiously at the White Rabbit, who said in a low voice, \u201cYour Majesty must cross-exa to of the I and and the all, of is to in her to she she of a of a to_ of as and in a she with a and Mr. the to I of and you he ",
+  "generated_token_count": 80,
+  "prompt": "The King looked anxiously at the White Rabbit, who said in a low voice, \u201cYour Majesty must cross-exa",
+  "sampling": {
+    "max_new_tokens": 80,
+    "seed": 124,
+    "temperature": 0.8,
+    "top_k": 40
+  }
+}

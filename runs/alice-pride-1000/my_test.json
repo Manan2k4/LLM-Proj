@@ -1,0 +1,23 @@
+{
+  "checkpoint": "runs\\alice-pride-1000\\checkpoint_step_00001000.pt",
+  "checkpoint_sha256": "2916f95940c4939da73757f472d444b294e2e3e87fe698c5e63aea4b9590ba2b",
+  "generated_text": "Alice wondered what was beyond the garden door. at the had for the not refy of me at, it, you at a he to the and but not the he I to and was had I the a",
+  "generated_token_count": 64,
+  "prompt": "Alice wondered what was beyond the garden door.",
+  "samples": [
+    {
+      "generated_text": "Alice wondered what was beyond the garden door. at the had for the not refy of me at, it, you at a he to the and but not the he I to and was had I the a",
+      "generated_token_count": 64,
+      "prompt": "Alice wondered what was beyond the garden door.",
+      "seed": 43
+    }
+  ],
+  "sampling": {
+    "max_new_tokens": 64,
+    "seed": 43,
+    "temperature": 0.8,
+    "top_k": 40
+  },
+  "step": 1000,
+  "validation_loss": 3.5036162734031677
+}

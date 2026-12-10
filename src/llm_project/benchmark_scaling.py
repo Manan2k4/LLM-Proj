@@ -179,7 +179,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                 "optimizer, measured updates, and final validation"
             ),
         },
-        "dataset": metadata["source"],
+        "dataset": metadata.get("sources", [metadata["source"]]),
         "split_sha256": {
             "train": metadata["train"]["sha256"],
             "validation": metadata["validation"]["sha256"],

@@ -1,0 +1,35 @@
+{
+  "format": "llm-project-seed-comparison",
+  "format_version": 1,
+  "dataset": "The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+  "heldout_tokens": 74744,
+  "heldout_sha256": "a0e7fc61cf060a540b84ad02360e2a1251aa91ae0b7647f3b6c0b7771c9b84c7",
+  "training_dataset_fingerprint": "5050a27c3f4eeffe62aadef202a002ac58b3cc39008af63c301e9b4249112b9f",
+  "runs": [
+    {
+      "seed": 42,
+      "steps": 1000,
+      "initial_cross_entropy": 6.969586037267623,
+      "trained_cross_entropy": 3.6581195356452105,
+      "initial_perplexity": 1063.782293153182,
+      "trained_perplexity": 38.78833416792996,
+      "evaluation_file": "alice-pride-1000/heldout_evaluation.json"
+    },
+    {
+      "seed": 123,
+      "steps": 1000,
+      "initial_cross_entropy": 6.938584195512349,
+      "trained_cross_entropy": 3.6442476354446094,
+      "initial_perplexity": 1031.309048862181,
+      "trained_perplexity": 38.2539810824938,
+      "evaluation_file": "alice-pride-seed-123/heldout_evaluation.json"
+    }
+  ],
+  "means": {
+    "initial_cross_entropy": 6.954085116389986,
+    "trained_cross_entropy": 3.65118358554491,
+    "initial_perplexity": 1047.5456700076815,
+    "trained_perplexity": 38.52115712521189
+  },
+  "interpretation": "Both seeds substantially improved next-token prediction on one entirely unseen book. Generated samples remain mostly incoherent; this does not establish useful assistant capability."
+}

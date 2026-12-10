@@ -1,0 +1,67 @@
+{
+  "baseline_validation_loss": 6.969428360462189,
+  "checkpoint": "checkpoint_step_00001000.pt",
+  "completed_steps": 1000,
+  "dataset": [
+    {
+      "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg11_alice_in_wonderland.txt",
+      "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+      "url": "https://www.gutenberg.org/files/11/11-0.txt"
+    },
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg1342_pride_and_prejudice.txt",
+      "raw_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "title": "Pride and Prejudice by Jane Austen",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    }
+  ],
+  "dataset_fingerprint": "5050a27c3f4eeffe62aadef202a002ac58b3cc39008af63c301e9b4249112b9f",
+  "final_validation_loss": 3.4571375250816345,
+  "format": "llm-project-experiment",
+  "format_version": 1,
+  "generation_file": "generation.json",
+  "last_session_metrics": {
+    "device": "cuda",
+    "gradient_norm": 1.140781044960022,
+    "learning_rate": 3.0000693666937266e-05,
+    "precision": "fp32",
+    "step": 1000,
+    "tokens_per_second": 16103.160874414843,
+    "tokens_seen": 512000,
+    "train_loss": 3.618709087371826,
+    "validation_loss": 3.405536502599716
+  },
+  "model": {
+    "context_length": 128,
+    "d_model": 128,
+    "dropout": 0.0,
+    "n_heads": 4,
+    "n_layers": 4,
+    "vocab_size": 1024
+  },
+  "parameters": 940800,
+  "tokenizer_sha256": "8ca740a11b947ae3951b21f779d70c4167133d953e3d71dad17ddb8be5baf593",
+  "training": {
+    "batch_size": 2,
+    "checkpoint_interval": 100,
+    "device": "cuda",
+    "eval_batches": 8,
+    "eval_interval": 100,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0003,
+    "max_checkpoints": 11,
+    "max_grad_norm": 1.0,
+    "min_learning_rate_ratio": 0.1,
+    "precision": "fp32",
+    "seed": 42,
+    "sequence_length": 128,
+    "total_steps": 1000,
+    "warmup_steps": 20,
+    "weight_decay": 0.1
+  }
+}

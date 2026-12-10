@@ -72,31 +72,34 @@ it verifies the resources and exact PyTorch/NumPy versions listed in its
 manifest. It verifies the active environment but does not vendor package
 installers or the NVIDIA driver.
 
-The sample experiment uses Project Gutenberg eBook #11, *Alice's Adventures in
-Wonderland*. Copyright status can vary by jurisdiction; users outside the
-United States should check local law. The local provenance file retains the
-source and Project Gutenberg license links.
+The initial smoke experiment used Project Gutenberg eBook #11, *Alice's
+Adventures in Wonderland*. The extended experiment adds eBook #1342, *Pride
+and Prejudice*, to increase the small corpus and vary its prose. Copyright
+status can vary by jurisdiction; users outside the United States should check
+local law. The source manifest records those works and a third, entirely
+held-out work, *The Strange Case of Dr Jekyll and Mr Hyde* (eBook #43).
 
-Prepare the cleaned, ordered train/validation split, train the tokenizer from
-training text only, cache token IDs, and create the offline manifest:
+Prepare a per-source, ordered train/validation split, train the tokenizer from
+combined training text only, cache token IDs, and create the offline manifest:
 
 ```powershell
-& $python -m llm_project.corpus 'data\raw\pg11_alice_in_wonderland.txt' `
-    --output-dir 'data\processed' `
-    --source-title "Alice's Adventures in Wonderland by Lewis Carroll" `
-    --source-url 'https://www.gutenberg.org/files/11/11-0.txt' `
-    --license-name 'Project Gutenberg License; users outside the United States should verify local copyright status' `
-    --license-url 'https://www.gutenberg.org/policy/license.html' `
-    --validation-ratio 0.1
-& $python -m llm_project.train_tokenizer 'data\processed\train.txt' `
-    --output 'artifacts\alice_tokenizer.json' --vocab-size 512
+& $python -m llm_project.corpus `
+    --source-manifest 'data\corpus_sources.json' `
+    --output-dir 'data\combined' --validation-ratio 0.1
+& $python -m llm_project.train_tokenizer 'data\combined\train.txt' `
+    --output 'artifacts\alice-pride-tokenizer.json' --vocab-size 1024
 & $python -m llm_project.token_cache `
-    --dataset-dir 'data\processed' `
-    --tokenizer 'artifacts\alice_tokenizer.json' `
-    --cache-dir 'data\processed\token_cache' `
-    --manifest 'data\offline_manifest.json' `
-    --raw-corpus 'data\raw\pg11_alice_in_wonderland.txt'
-& $python -m llm_project.offline 'data\offline_manifest.json'
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --manifest 'data\combined_offline_manifest.json' `
+    --raw-corpus 'data\raw\pg11_alice_in_wonderland.txt' `
+    --raw-corpus 'data\raw\pg1342_pride_and_prejudice.txt' `
+    --raw-corpus 'data\raw\pg43_dr_jekyll_and_mr_hyde.txt' `
+    --source-manifest 'data\corpus_sources.json' `
+    --evaluation-prompts 'data\evaluation_prompts.json' `
+    --heldout-prompts 'data\heldout_prompts.json'
+& $python -m llm_project.offline 'data\combined_offline_manifest.json'
 ```
 
 Train from the local caches, evaluate validation loss, and save a short sample:
@@ -135,6 +138,75 @@ tokens/second and 51,200 tokens seen. An 80-token sample was still visibly
 garbled, so this is a pipeline smoke experiment, not evidence of useful or
 general language capability.
 
+## Extended training and held-out evaluation
+
+The run prepared the two training books independently, reserving each book's
+final 10% of paragraphs for validation and removing exact case-insensitive
+duplicates across sources. The resulting training split has 2,822 paragraphs
+and in-domain validation has 314. A 1,024-token tokenizer was fit only to the
+training split. *Dr Jekyll and Mr Hyde* was held out in full and was excluded
+from both model training and tokenizer fitting; its token stream contains
+74,744 tokens. The source list, hashes, tokenizer, caches, and prompt suites are
+recorded in `data\combined_offline_manifest.json`.
+
+The fresh-from-initialization run at `runs\alice-pride-1000` used the same
+4-layer, width-128 architecture, 1,000 optimizer steps, FP32 on the GTX 1650,
+and 512,000 training tokens. Its 8-batch validation loss fell from 6.969
+before training to 3.406 at step 1,000. A separate 8-batch final evaluation
+was 3.457, and an independent 16-batch checkpoint evaluation was 3.482;
+evaluation uses sampled windows, so the exact estimate varies. Four fixed
+prompts are saved in `data\evaluation_prompts.json`; generated continuations
+remain mostly incoherent. The longer run improves next-token fit on these two
+books, but still does not make a useful conversational assistant. Keep this
+distinction in mind when interpreting the loss numbers.
+
+Two independent 1,000-step runs (seeds 42 and 123) were evaluated over every
+next-token target in the held-out book. Mean cross-entropy fell from 6.954 at
+random initialization to 3.651 after training (mean perplexity 1,048 to 38.5).
+The seed-specific losses were 3.658 and 3.644. This demonstrates next-token
+generalization to one unseen book, not broad language competence: generations
+from the held-out prompt suite are still mostly incoherent.
+
+The held-out evaluation is deliberately separate from the trainer's
+validation metric. It loads the checkpoint weights without changing or
+weakening resume-time dataset-fingerprint checks.
+
+To reproduce the prompt-suite evaluation:
+
+```powershell
+& $python -m llm_project.checkpoint_eval `
+    --run-dir 'runs\alice-pride-1000' `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --prompts-file 'data\evaluation_prompts.json' `
+    --eval-batches 16 --generation-tokens 64
+```
+
+Evaluate the complete held-out book and generate from prompts not drawn from
+the training books:
+
+```powershell
+& $python -m llm_project.heldout_eval `
+    --run-dir 'runs\alice-pride-1000' `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' --device cuda
+& $python -m llm_project.checkpoint_eval `
+    --run-dir 'runs\alice-pride-1000' `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --prompts-file 'data\heldout_prompts.json' `
+    --output 'runs\alice-pride-1000\heldout_generation.json' `
+    --eval-batches 16 --generation-tokens 64
+```
+
+`runs\alice-pride-1000\heldout_evaluation.json` and
+`runs\alice-pride-seed-123\heldout_evaluation.json` contain both seed results.
+The prompt samples are in
+`runs\alice-pride-1000\heldout_generation.json`.
+
 Milestone 8 compares the baseline against a 6-layer, width-192 model on the
 same GTX 1650 with FP32, batch size 2, sequence length 128, two warm-up
 updates, and five measured updates. The measured median was about 14,828
@@ -143,6 +215,49 @@ CUDA memory was about 36.9 MiB versus 83.2 MiB. The larger model was about
 0.62x as fast and used about 2.26x peak allocated memory in this short run;
 these measurements do not justify scaling up. Both the training metrics and
 benchmark output are saved as JSON/JSONL under `runs`.
+
+To reproduce the extended experiment from random initialization on the
+combined corpus, rather than resuming the 100-step single-book run:
+
+```powershell
+& $python -m llm_project.experiment `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --run-dir 'runs\alice-pride-1000' `
+    --vocab-size 1024 --steps 1000 --batch-size 2 --sequence-length 128 `
+    --gradient-accumulation-steps 2 --learning-rate 0.0003 `
+    --warmup-steps 20 --eval-interval 100 --eval-batches 8 `
+    --checkpoint-interval 100 --max-checkpoints 11 `
+    --device cuda --precision fp32 --max-session-seconds 600
+& $python -m llm_project.checkpoint_eval `
+    --run-dir 'runs\alice-pride-1000' `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --prompts-file 'data\evaluation_prompts.json' `
+    --eval-batches 16 --generation-tokens 80
+```
+
+To repeat the independent seed run:
+
+```powershell
+& $python -m llm_project.experiment `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' `
+    --run-dir 'runs\alice-pride-seed-123' `
+    --vocab-size 1024 --steps 1000 --batch-size 2 --sequence-length 128 `
+    --gradient-accumulation-steps 2 --learning-rate 0.0003 `
+    --warmup-steps 20 --eval-interval 100 --eval-batches 8 `
+    --checkpoint-interval 500 --max-checkpoints 3 `
+    --device cuda --precision fp32 --seed 123 --max-session-seconds 600
+& $python -m llm_project.heldout_eval `
+    --run-dir 'runs\alice-pride-seed-123' `
+    --dataset-dir 'data\combined' `
+    --tokenizer 'artifacts\alice-pride-tokenizer.json' `
+    --cache-dir 'data\combined\token_cache' --device cuda
+```
 
 To repeat the scaling measurement in a fresh output directory:
 
@@ -156,3 +271,57 @@ To repeat the scaling measurement in a fresh output directory:
     --batch-size 2 --sequence-length 128 `
     --gradient-accumulation-steps 1 --device cuda --precision fp32
 ```
+
+## Scratch-trained model with web retrieval
+
+The web-research command uses the project's own randomly initialized and
+trained Transformer checkpoint. It does not use Ollama or pretrained model
+weights. The default experiment is the 940,800-parameter,
+1,000-step checkpoint trained on two Project Gutenberg novels. It was designed
+to learn next-token continuation, not follow instructions or answer questions;
+its generated continuation is often incoherent. Search does not turn this
+checkpoint into a capable assistant.
+
+Install the optional DuckDuckGo search dependency and start the experiment from
+the repository root:
+
+```powershell
+$python = Join-Path $env:LOCALAPPDATA 'LLMProject\milestone1-venv\Scripts\python.exe'
+$env:PYTHONPATH = Join-Path (Get-Location) 'src'
+& $python -m ensurepip --upgrade
+& $python -m pip install -r requirements-assistant.txt
+& $python -m llm_project.assistant
+```
+
+Ask one question, or disable network search to test only the local checkpoint:
+
+```powershell
+& $python -m llm_project.assistant `
+    --prompt 'What are the latest developments in battery recycling?'
+& $python -m llm_project.assistant --no-search --prompt 'Hello'
+```
+
+The command skips web search for a small set of exact greeting/small-talk
+phrases; other prompts retrieve DuckDuckGo snippets and supply a bounded
+portion alongside the question to the scratch-trained model. It prints the
+generated continuation separately from retrieved excerpts and source URLs. The
+checkpoint has not learned citation formatting, evidence evaluation, or
+instruction following, so excerpts are not verified answers and the model may
+ignore them. Treat this as an end-to-end retrieval/inference experiment, not a
+reliable research assistant.
+
+By default, the command loads
+`runs\alice-pride-1000\checkpoint_step_00001000.pt` and verifies it against
+`artifacts\alice-pride-tokenizer.json`. Use `--run-dir`, `--tokenizer`, and
+`--checkpoint` to select a different compatible from-scratch run. `--device`
+accepts `auto`, `cpu`, or `cuda`; `--generation-tokens` limits the completion.
+The search provider receives the query text. Model inference and checkpoint
+loading stay local. No pretrained model download or Ollama server is required.
+
+To make this model genuinely useful for tool selection, evidence synthesis,
+and supported answers, substantial further work remains: collect legally
+usable and diverse training data; improve the base model and tokenizer within
+measured hardware limits; create an instruction/tool-use fine-tuning dataset;
+train and evaluate those behaviors; then build evidence verification and
+citation checks with held-out tasks. The current two-book experiment is far
+below that capability threshold.

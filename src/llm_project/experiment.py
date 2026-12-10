@@ -160,7 +160,7 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
         "model": model_config,
         "parameters": model.parameter_count,
         "training": asdict(config),
-        "dataset": metadata["source"],
+        "dataset": metadata.get("sources", [metadata["source"]]),
         "dataset_fingerprint": trainer.dataset_fingerprint,
         "tokenizer_sha256": tokenizer_hash,
         "baseline_validation_loss": baseline_validation_loss,

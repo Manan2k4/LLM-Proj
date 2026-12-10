@@ -1,0 +1,34 @@
+{
+  "batch_size": 8,
+  "checkpoint": "runs\\alice-pride-seed-123\\checkpoint_step_00001000.pt",
+  "checkpoint_sha256": "3b01f5b2455f064cf5557b915b3f460b2ad4562ab6d36442c045dadbe2ae1057",
+  "device": "cuda",
+  "format": "llm-project-heldout-evaluation",
+  "format_version": 1,
+  "heldout_sources": [
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg43_dr_jekyll_and_mr_hyde.txt",
+      "raw_sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990",
+      "role": "holdout",
+      "title": "The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+      "url": "https://www.gutenberg.org/cache/epub/43/pg43.txt"
+    }
+  ],
+  "heldout_text_sha256": "a0e7fc61cf060a540b84ad02360e2a1251aa91ae0b7647f3b6c0b7771c9b84c7",
+  "initialization": {
+    "cross_entropy": 6.938584195512349,
+    "perplexity": 1031.309048862181,
+    "tokens_evaluated": 74744
+  },
+  "split_policy": "entire source excluded from training and tokenizer fitting",
+  "step": 1000,
+  "tokenizer_sha256": "8ca740a11b947ae3951b21f779d70c4167133d953e3d71dad17ddb8be5baf593",
+  "trained_checkpoint": {
+    "cross_entropy": 3.6442476354446094,
+    "perplexity": 38.2539810824938,
+    "tokens_evaluated": 74744
+  },
+  "training_dataset_fingerprint": "5050a27c3f4eeffe62aadef202a002ac58b3cc39008af63c301e9b4249112b9f"
+}

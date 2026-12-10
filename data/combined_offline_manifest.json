@@ -1,0 +1,80 @@
+{
+  "format": "llm-project-offline-manifest",
+  "format_version": 1,
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cu126"
+  },
+  "resources": [
+    {
+      "name": "raw corpus: Alice's Adventures in Wonderland by Lewis Carroll",
+      "path": "raw\\pg11_alice_in_wonderland.txt",
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    {
+      "name": "raw corpus: Pride and Prejudice by Jane Austen",
+      "path": "raw\\pg1342_pride_and_prejudice.txt",
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75"
+    },
+    {
+      "name": "raw corpus: The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+      "path": "raw\\pg43_dr_jekyll_and_mr_hyde.txt",
+      "sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990"
+    },
+    {
+      "name": "prepared corpus metadata",
+      "path": "combined\\metadata.json",
+      "sha256": "e560f97e11c44d48a3ff4650f7c2018cfebd42d2366f41de49c7a2c838dd66f7"
+    },
+    {
+      "name": "training text",
+      "path": "combined\\train.txt",
+      "sha256": "c7a93621e69a8b6f0690cd2c35709c040b421a2b8639530c82be6a36f9b80d24"
+    },
+    {
+      "name": "validation text",
+      "path": "combined\\validation.txt",
+      "sha256": "b397a22845923e27b130330cd2444ce5b96096789c3c0d3f309100c88235e862"
+    },
+    {
+      "name": "tokenizer",
+      "path": "..\\artifacts\\alice-pride-tokenizer.json",
+      "sha256": "8ca740a11b947ae3951b21f779d70c4167133d953e3d71dad17ddb8be5baf593"
+    },
+    {
+      "name": "training token cache",
+      "path": "combined\\token_cache\\train_tokens.pt",
+      "sha256": "ccca0b1fb2b79adc46935b531c20088766e76ee0a68c9187fe7dd6275a721b3c"
+    },
+    {
+      "name": "validation token cache",
+      "path": "combined\\token_cache\\validation_tokens.pt",
+      "sha256": "5ab651a5df6ce7fd5b76e5062ec90aac5d80290c8b6788dbfcfd8b1c6cd97aa6"
+    },
+    {
+      "name": "held-out text",
+      "path": "combined\\holdout.txt",
+      "sha256": "a0e7fc61cf060a540b84ad02360e2a1251aa91ae0b7647f3b6c0b7771c9b84c7"
+    },
+    {
+      "name": "held-out token cache",
+      "path": "combined\\token_cache\\holdout_tokens.pt",
+      "sha256": "61d62057dff5436d7dd51af2e79680caa411870dbd62db22c5806af1d07a78a1"
+    },
+    {
+      "name": "corpus source manifest",
+      "path": "corpus_sources.json",
+      "sha256": "5d03739293bd4b547dc76fb15739bc5817197d3b2304e5f1be51e876a894d992"
+    },
+    {
+      "name": "evaluation prompt suite",
+      "path": "evaluation_prompts.json",
+      "sha256": "9b6008d319db0b80cc2221be2c0a9ed5012e47c829c84ccff20358dbce17cdd8"
+    },
+    {
+      "name": "held-out prompt suite",
+      "path": "heldout_prompts.json",
+      "sha256": "3cffb6880f6240d81bb1fe2a9242de85c02a370f03b311a2c82b1b1b422a4bbb"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "checkpoint": "runs\\alice-pride-1000\\checkpoint_step_00001000.pt",
+  "checkpoint_sha256": "2916f95940c4939da73757f472d444b294e2e3e87fe698c5e63aea4b9590ba2b",
+  "generated_text": "Elizabeth Bennet did not know what to think when at the had for the not refra in in by it, you at a he to the and he had could he I to and was had her the a",
+  "generated_token_count": 64,
+  "prompt": "Elizabeth Bennet did not know what to think when",
+  "samples": [
+    {
+      "generated_text": "Elizabeth Bennet did not know what to think when at the had for the not refra in in by it, you at a he to the and he had could he I to and was had her the a",
+      "generated_token_count": 64,
+      "prompt": "Elizabeth Bennet did not know what to think when",
+      "seed": 43
+    },
+    {
+      "generated_text": "Mr. Darcy entered the room and \u201cI but atuneented a of \u201cYou to of her the a; have that his was pried cct in be to a a and not and arech",
+      "generated_token_count": 64,
+      "prompt": "Mr. Darcy entered the room and",
+      "seed": 44
+    },
+    {
+      "generated_text": "Alice was beginning to feel in the a was her it that and I that of her be of s, I a it him rein is, that the to a it, the he his her",
+      "generated_token_count": 64,
+      "prompt": "Alice was beginning to feel",
+      "seed": 45
+    },
+    {
+      "generated_text": "Once upon a time. her to and said her at all her was for the very be could of the conlian, the the with a not the and all and to by the her",
+      "generated_token_count": 64,
+      "prompt": "Once upon a time",
+      "seed": 46
+    }
+  ],
+  "sampling": {
+    "max_new_tokens": 64,
+    "seed": 43,
+    "temperature": 0.8,
+    "top_k": 40
+  },
+  "step": 1000,
+  "validation_loss": 3.4818659275770187
+}

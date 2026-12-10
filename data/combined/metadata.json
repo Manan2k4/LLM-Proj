@@ -1,0 +1,91 @@
+{
+  "format": "llm-project-clean-corpus",
+  "format_version": 1,
+  "holdout": {
+    "characters": 138519,
+    "filename": "holdout.txt",
+    "paragraphs": 351,
+    "sha256": "a0e7fc61cf060a540b84ad02360e2a1251aa91ae0b7647f3b6c0b7771c9b84c7"
+  },
+  "preparation": {
+    "deduplication": "exact normalized paragraphs, case-insensitive",
+    "marker_handling": [
+      "Project Gutenberg start/end markers"
+    ],
+    "normalization": "Unicode NFC; normalize newlines and paragraph whitespace",
+    "sources": 3,
+    "split": "ordered paragraph split per source; final paragraphs reserved for validation",
+    "validation_ratio": 0.1
+  },
+  "source": [
+    {
+      "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg11_alice_in_wonderland.txt",
+      "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "role": "train_validation",
+      "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+      "url": "https://www.gutenberg.org/files/11/11-0.txt"
+    },
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg1342_pride_and_prejudice.txt",
+      "raw_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "role": "train_validation",
+      "title": "Pride and Prejudice by Jane Austen",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg43_dr_jekyll_and_mr_hyde.txt",
+      "raw_sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990",
+      "role": "holdout",
+      "title": "The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+      "url": "https://www.gutenberg.org/cache/epub/43/pg43.txt"
+    }
+  ],
+  "sources": [
+    {
+      "license": "Project Gutenberg License; users outside the United States should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg11_alice_in_wonderland.txt",
+      "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "role": "train_validation",
+      "title": "Alice's Adventures in Wonderland by Lewis Carroll",
+      "url": "https://www.gutenberg.org/files/11/11-0.txt"
+    },
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg1342_pride_and_prejudice.txt",
+      "raw_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "role": "train_validation",
+      "title": "Pride and Prejudice by Jane Austen",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "license": "Project Gutenberg License; Project Gutenberg identifies this work as public domain in the United States; users elsewhere should verify local copyright status",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "raw_filename": "pg43_dr_jekyll_and_mr_hyde.txt",
+      "raw_sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990",
+      "role": "holdout",
+      "title": "The Strange Case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson",
+      "url": "https://www.gutenberg.org/cache/epub/43/pg43.txt"
+    }
+  ],
+  "train": {
+    "characters": 782742,
+    "filename": "train.txt",
+    "paragraphs": 2822,
+    "sha256": "c7a93621e69a8b6f0690cd2c35709c040b421a2b8639530c82be6a36f9b80d24"
+  },
+  "unique_paragraphs": 3487,
+  "validation": {
+    "characters": 78398,
+    "filename": "validation.txt",
+    "paragraphs": 314,
+    "sha256": "b397a22845923e27b130330cd2444ce5b96096789c3c0d3f309100c88235e862"
+  }
+}

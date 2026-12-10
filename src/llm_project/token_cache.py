@@ -60,7 +60,10 @@ def create_token_caches(
     tokenizer = BytePairTokenizer.load(tokenizer_path)
     tokenizer_hash = sha256_file(tokenizer_path)
     cache_paths: dict[str, Path] = {}
-    for split in ("train", "validation"):
+    splits = ["train", "validation"]
+    if "holdout" in metadata:
+        splits.append("holdout")
+    for split in splits:
         split_metadata = metadata[split]
         text_path = dataset_dir / split_metadata["filename"]
         text_hash = sha256_file(text_path)
@@ -170,7 +173,10 @@ def main() -> None:
     parser.add_argument("--tokenizer", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)
-    parser.add_argument("--raw-corpus", type=Path)
+    parser.add_argument("--raw-corpus", type=Path, action="append")
+    parser.add_argument("--source-manifest", type=Path)
+    parser.add_argument("--evaluation-prompts", type=Path)
+    parser.add_argument("--heldout-prompts", type=Path)
     args = parser.parse_args()
     if (args.manifest is None) != (args.raw_corpus is None):
         parser.error("--manifest and --raw-corpus must be provided together")
@@ -186,18 +192,41 @@ def main() -> None:
     if args.manifest is not None and args.raw_corpus is not None:
         metadata_path = args.dataset_dir / "metadata.json"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        write_offline_manifest(
-            args.manifest,
+        sources = metadata.get("sources", [metadata["source"]])
+        if len(sources) != len(args.raw_corpus):
+            parser.error(
+                "the number of --raw-corpus paths must match corpus metadata sources"
+            )
+        resources = {
+            f"raw corpus: {source['title']}": raw_path
+            for source, raw_path in zip(sources, args.raw_corpus)
+        }
+        resources.update(
             {
-                "raw corpus": args.raw_corpus,
                 "prepared corpus metadata": metadata_path,
                 "training text": args.dataset_dir / metadata["train"]["filename"],
-                "validation text": args.dataset_dir
-                / metadata["validation"]["filename"],
+                "validation text": (
+                    args.dataset_dir / metadata["validation"]["filename"]
+                ),
                 "tokenizer": args.tokenizer,
                 "training token cache": caches["train"],
                 "validation token cache": caches["validation"],
-            },
+            }
+        )
+        if "holdout" in metadata:
+            resources["held-out text"] = (
+                args.dataset_dir / metadata["holdout"]["filename"]
+            )
+            resources["held-out token cache"] = caches["holdout"]
+        if args.source_manifest is not None:
+            resources["corpus source manifest"] = args.source_manifest
+        if args.evaluation_prompts is not None:
+            resources["evaluation prompt suite"] = args.evaluation_prompts
+        if args.heldout_prompts is not None:
+            resources["held-out prompt suite"] = args.heldout_prompts
+        write_offline_manifest(
+            args.manifest,
+            resources,
         )
         print(f"Saved offline manifest: {args.manifest}")
 
